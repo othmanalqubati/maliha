@@ -47,6 +47,53 @@
         </div>
     </section>
 
+    {{-- الأقسام --}}
+    @if ($categories->isNotEmpty())
+        <section class="container-page pt-16" aria-labelledby="cats-title">
+            <h2 id="cats-title" class="text-2xl font-bold text-brand-800 sm:text-3xl">{{ __('catalog.home.categories') }}</h2>
+            <div class="-mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+                @foreach ($categories as $category)
+                    @php $img = $category->products->first()?->coverImage; @endphp
+                    <a href="{{ lroute('shop', ['category' => $category->slug]) }}" class="group w-40 shrink-0 snap-start sm:w-auto">
+                        <div class="arch aspect-[4/5] bg-sand-200">
+                            @if ($img)
+                                <img src="{{ $img->url('medium') }}" alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                            @endif
+                        </div>
+                        <p class="mt-3 text-center font-semibold text-brand-800">{{ $category->tr('name') }}</p>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    {{-- أحدث الموديلات --}}
+    @if ($latest->isNotEmpty())
+        <section class="container-page pt-16" aria-labelledby="latest-title">
+            <div class="flex items-end justify-between gap-4">
+                <h2 id="latest-title" class="text-2xl font-bold text-brand-800 sm:text-3xl">{{ __('catalog.home.latest') }}</h2>
+                <a href="{{ lroute('shop') }}" class="btn btn-ghost btn-sm">{{ __('catalog.home.view_all') }}</a>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+                @foreach ($latest as $product)
+                    <x-store.product-card :product="$product" />
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    {{-- اخترنا لكِ --}}
+    @if ($featured->isNotEmpty())
+        <section class="container-page pt-16" aria-labelledby="featured-title">
+            <h2 id="featured-title" class="text-2xl font-bold text-brand-800 sm:text-3xl">{{ __('catalog.home.featured') }}</h2>
+            <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+                @foreach ($featured as $product)
+                    <x-store.product-card :product="$product" />
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- صمّمي شنطتك --}}
     <section class="container-page py-16 lg:py-24" aria-labelledby="design-title">
         <div class="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-brand-800 p-6 text-white sm:p-10 lg:grid-cols-5 lg:p-14">

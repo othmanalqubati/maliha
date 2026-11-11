@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Store\SitemapController;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,12 @@ foreach (Locales::codes() as $locale) {
         ->name($prefix === '' ? '' : $prefix.'.')
         ->group(base_path('routes/store.php'));
 }
+
+/*
+| ملفات محركات البحث (خارج مجموعات اللغات)
+*/
+Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('robots.txt', fn () => response(
+    "User-agent: *\nDisallow: /admin\nDisallow: /wishlist\nDisallow: /en/wishlist\n\nSitemap: ".route('sitemap')."\n",
+    200, ['Content-Type' => 'text/plain; charset=UTF-8']
+))->name('robots');

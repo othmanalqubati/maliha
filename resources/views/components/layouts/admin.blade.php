@@ -8,6 +8,7 @@
     <title>{{ isset($title) ? $title.' — ' : '' }}لوحة تحكم {{ setting('general.store_name') }}</title>
     <link rel="icon" href="{{ asset('images/brand/mark.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body class="min-h-dvh bg-sand-100">
 @php
@@ -15,6 +16,13 @@
 
     $nav = [
         ['label' => 'الرئيسية', 'route' => 'admin.dashboard', 'icon' => 'home', 'can' => P::DASHBOARD_VIEW],
+        ['section' => 'الكتالوج'],
+        ['label' => 'المنتجات', 'route' => 'admin.products.index', 'icon' => 'bag', 'can' => P::PRODUCTS_VIEW, 'active' => 'admin.products'],
+        ['label' => 'المخزون', 'route' => 'admin.inventory.index', 'icon' => 'grid', 'can' => P::PRODUCTS_VIEW],
+        ['label' => 'الأقسام والألوان والمقاسات', 'route' => 'admin.catalog.lookups', 'params' => ['categories'], 'icon' => 'palette', 'can' => P::PRODUCTS_MANAGE, 'active' => 'admin.catalog'],
+        ['section' => 'المحتوى'],
+        ['label' => 'الصفحات والسياسات', 'route' => 'admin.pages.index', 'icon' => 'mail', 'can' => P::CONTENT_MANAGE],
+        ['label' => 'الأسئلة الشائعة', 'route' => 'admin.faqs.index', 'icon' => 'chat', 'can' => P::CONTENT_MANAGE],
         ['section' => 'الإدارة'],
         ['label' => 'المستخدمون والأدوار', 'route' => 'admin.users.index', 'icon' => 'users', 'can' => P::USERS_MANAGE],
         ['label' => 'الإعدادات', 'route' => 'admin.settings', 'icon' => 'settings', 'can' => P::SETTINGS_MANAGE, 'active' => 'admin.settings'],
@@ -39,12 +47,16 @@
         </div>
 
         <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-6">
+            @php
+                $visible = collect($nav)->filter(fn ($i) => isset($i['section']) || auth()->user()->can($i['can']))->values();
+                $nav = $visible->filter(fn ($i, $k) => ! isset($i['section']) || (isset($visible[$k + 1]) && ! isset($visible[$k + 1]['section'])))->all();
+            @endphp
             @foreach ($nav as $item)
                 @if (isset($item['section']))
                     <p class="px-3 pt-5 pb-1 text-xs font-medium text-brand-200/80">{{ $item['section'] }}</p>
                 @elseif (auth()->user()->can($item['can']))
                     @php $active = request()->routeIs(($item['active'] ?? $item['route']).'*'); @endphp
-                    <a href="{{ route($item['route']) }}" wire:navigate
+                    <a href="{{ route($item['route'], $item['params'] ?? []) }}" wire:navigate
                        @class([
                            'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
                            'bg-white/10 font-semibold text-white' => $active,
@@ -95,5 +107,6 @@
         </main>
     </div>
 </div>
+@livewireScripts
 </body>
 </html>

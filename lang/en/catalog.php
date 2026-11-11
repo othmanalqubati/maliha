@@ -1,0 +1,107 @@
+<?php
+
+return [
+    'sale_mode' => [
+        'ready' => 'Ready',
+        'made_to_order' => 'Made to order',
+        'unavailable' => 'Unavailable',
+    ],
+    'availability' => [
+        'ready' => 'Ready to ship',
+        'made_to_order' => 'Made after your order is confirmed',
+        'out_of_stock' => 'Sold out',
+        'unavailable' => 'Currently unavailable',
+    ],
+    'only_left' => 'Only :count left',
+    'prep' => [
+        'ready' => 'Ready — handed to the courier within :days',
+        'ready_same' => 'Ready — handed to the courier the same or next working day',
+        'made' => 'Preparation takes :days after confirmation',
+        'separate_note' => 'Preparation time is separate from delivery time and counts working days only.',
+    ],
+    'days' => '{1} working day|[2,*] :count working days',
+    'days_range' => ':min–:max working days',
+
+    'shop' => [
+        'title' => 'Shop',
+        'intro' => 'Every Maliha style — ready to ship and made to order.',
+        'search' => 'Search a style or colour…',
+        'filters' => 'Filters',
+        'clear' => 'Clear all',
+        'apply' => 'Show results',
+        'category' => 'Category',
+        'model' => 'Style',
+        'color' => 'Colour',
+        'material' => 'Material',
+        'size' => 'Size',
+        'price' => 'Price',
+        'price_min' => 'Min',
+        'price_max' => 'Max',
+        'availability' => 'Availability',
+        'all' => 'All',
+        'sort' => 'Sort',
+        'sort_newest' => 'Newest',
+        'sort_price_asc' => 'Price: low to high',
+        'sort_price_desc' => 'Price: high to low',
+        'results' => '{0} No products|{1} 1 product|[2,*] :count products',
+        'empty' => 'No matching products. Try changing the filters.',
+        'load_more' => 'Load more',
+        'from' => 'From',
+    ],
+
+    'badge' => [
+        'ready' => 'Ready',
+        'made_to_order' => 'Made to order',
+        'out_of_stock' => 'Sold out',
+        'featured' => 'Pick',
+    ],
+
+    'product' => [
+        'color' => 'Colour',
+        'size' => 'Size',
+        'material' => 'Material',
+        'quantity' => 'Quantity',
+        'decrease' => 'Decrease quantity',
+        'increase' => 'Increase quantity',
+        'sku' => 'SKU',
+        'model' => 'Style',
+        'details' => 'Details',
+        'dimensions' => 'Dimensions & sizes',
+        'care' => 'Care',
+        'description' => 'Description',
+        'select_option' => 'Choose :option',
+        'choose_combination' => 'This combination isn’t available. Try another colour or size.',
+        'whatsapp_inquiry' => 'Ask about this product on WhatsApp',
+        'whatsapp_message' => "Hello Maliha, I’m asking about:\n:product\n:options\nSKU: :sku\n:url",
+        'related' => 'You may also like',
+        'zoom' => 'Zoom image',
+        'close' => 'Close',
+        'prev_image' => 'Previous image',
+        'next_image' => 'Next image',
+        'image_n' => 'Image :n',
+        'add_wishlist' => 'Add to wishlist',
+        'remove_wishlist' => 'Remove from wishlist',
+        'price_note' => 'Price covers the product only; delivery is calculated for your area at checkout.',
+    ],
+
+    'wishlist' => [
+        'title' => 'Wishlist',
+        'intro' => 'Products you saved on this device.',
+        'empty' => 'You haven’t added anything to your wishlist yet.',
+        'browse' => 'Browse products',
+    ],
+
+    'home' => [
+        'categories' => 'Shop by category',
+        'latest' => 'New arrivals',
+        'featured' => 'Our picks',
+        'view_all' => 'View all',
+    ],
+
+    'faq' => [
+        'title' => 'FAQ',
+        'intro' => 'Answers to the most common questions. Can’t find yours? Contact us.',
+    ],
+
+    'policies' => 'Policies',
+];

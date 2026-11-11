@@ -44,6 +44,8 @@
    php artisan db:seed --force
    php artisan maliha:create-admin
    php artisan storage:link
+   # اختياري للتجربة: منتجات توضيحية (تُؤرشف أو تُحذف قبل الإطلاق)
+   php artisan db:seed --class=DemoCatalogSeeder
    php artisan optimize
    ```
 6. **Cron** (hPanel ← Advanced ← Cron Jobs) — كل دقيقة:

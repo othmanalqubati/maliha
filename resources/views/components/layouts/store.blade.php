@@ -1,5 +1,6 @@
-@props(['title' => null, 'description' => null, 'image' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'canonical' => null])
 @php
+    use App\Models\Page;
     use App\Support\Locales;
 
     $locale = app()->getLocale();
@@ -25,6 +26,8 @@
         ['route' => 'contact', 'label' => __('store.nav.contact')],
     ])->filter(fn ($i) => Route::has(Locales::routeName($i['route'])));
 
+    $policies = Page::published()->where('type', 'policy')->orderBy('sort_order')->get(['id', 'slug', 'title']);
+
     $socials = collect(['instagram', 'facebook', 'tiktok', 'snapchat'])
         ->mapWithKeys(fn ($s) => [$s => setting('social.'.$s)])
         ->filter();
@@ -39,7 +42,7 @@
     <meta name="theme-color" content="#0E4A3A">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
     @foreach (Locales::codes() as $code)
         <link rel="alternate" hreflang="{{ $code }}" href="{{ switch_locale_url($code) }}">
     @endforeach
@@ -57,6 +60,7 @@
     <link rel="icon" href="{{ asset('images/brand/mark.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
     {{ $head ?? '' }}
 </head>
 <body class="flex min-h-dvh flex-col">
@@ -84,9 +88,14 @@
                 @endforeach
             </nav>
 
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-0.5">
+                <a href="{{ lroute('wishlist') }}" class="relative rounded-full p-2 text-brand-800 hover:bg-sand-200" aria-label="{{ __('store.nav.wishlist') }}">
+                    <x-icon name="heart" class="size-6" />
+                    <span x-data x-show="$store.wishlist.count > 0" x-cloak x-text="$store.wishlist.count"
+                          class="absolute -top-0.5 -end-0.5 flex size-5 items-center justify-center rounded-full bg-brand-700 text-[10px] font-bold text-white"></span>
+                </a>
                 <a href="{{ switch_locale_url($otherLocale) }}" hreflang="{{ $otherLocale }}" lang="{{ $otherLocale }}"
-                   class="rounded-full px-3 py-2 text-sm font-medium text-brand-700 hover:bg-sand-200"
+                   class="hidden rounded-full px-3 py-2 text-sm font-medium text-brand-700 hover:bg-sand-200 sm:block"
                    aria-label="{{ __('store.language') }}: {{ Locales::all()[$otherLocale]['name'] }}">
                     {{ Locales::all()[$otherLocale]['short'] }}
                 </a>
@@ -111,6 +120,9 @@
                         <x-icon :name="$item['icon']" class="size-5 text-brand-600" /> {{ $item['label'] }}
                     </a>
                 @endforeach
+                <a href="{{ lroute('wishlist') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-base hover:bg-sand-200">
+                    <x-icon name="heart" class="size-5 text-brand-600" /> {{ __('store.nav.wishlist') }}
+                </a>
                 @if ($help->isNotEmpty())
                     <div class="my-3 border-t border-sand-200"></div>
                     @foreach ($help as $item)
@@ -133,8 +145,8 @@
 
 {{-- التذييل --}}
 <footer class="mt-20 bg-brand-800 text-brand-50">
-    <div class="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-        <div class="lg:col-span-2">
+    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="sm:col-span-2">
             <x-brand.logo tone="light" />
             <p class="mt-4 max-w-sm text-sm leading-7 text-brand-100">{{ setting('general.slogan') }} — {{ __('store.footer.tagline') }}</p>
             @if ($socials->isNotEmpty())
@@ -158,6 +170,18 @@
         </div>
 
         <div>
+            <h2 class="text-sm font-bold text-white">{{ __('store.footer.help') }}</h2>
+            <ul class="mt-4 space-y-2.5 text-sm text-brand-100">
+                @foreach ($help as $item)
+                    <li><a href="{{ lroute($item['route']) }}" class="hover:text-white">{{ $item['label'] }}</a></li>
+                @endforeach
+                @foreach ($policies as $policy)
+                    <li><a href="{{ lroute('pages.show', $policy) }}" class="hover:text-white">{{ $policy->tr('title') }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div>
             <h2 class="text-sm font-bold text-white">{{ __('store.footer.contact') }}</h2>
             <ul class="mt-4 space-y-2.5 text-sm text-brand-100">
                 @if ($wa = whatsapp_link(setting('contact.whatsapp')))
@@ -167,22 +191,39 @@
                     <li><a href="mailto:{{ setting('contact.email') }}" class="inline-flex items-center gap-2 hover:text-white"><x-icon name="mail" class="size-4" /> {{ setting('contact.email') }}</a></li>
                 @endif
                 @if (setting('contact.working_hours'))
-                    <li class="inline-flex items-center gap-2"><x-icon name="clock" class="size-4" /> {{ setting('contact.working_hours') }}</li>
+                    <li class="flex items-start gap-2"><x-icon name="clock" class="mt-0.5 size-4 shrink-0" /> {{ setting('contact.working_hours') }}</li>
                 @endif
             </ul>
-            @if ($help->isNotEmpty())
-                <h2 class="mt-8 text-sm font-bold text-white">{{ __('store.footer.help') }}</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-brand-100">
-                    @foreach ($help as $item)
-                        <li><a href="{{ lroute($item['route']) }}" class="hover:text-white">{{ $item['label'] }}</a></li>
-                    @endforeach
-                </ul>
-            @endif
         </div>
     </div>
     <div class="border-t border-white/10">
         <p class="container-page py-5 text-xs text-brand-200">© {{ now()->year }} {{ $storeName }}. {{ __('store.footer.rights') }}</p>
     </div>
 </footer>
+
+{{-- السكربتات الخاصة بالصفحة ومخزن المفضلة تُسجَّل قبل تشغيل Alpine (المدمج مع Livewire) --}}
+<script>
+    document.addEventListener('alpine:init', () => {
+        const KEY = 'maliha.wishlist';
+        let initial = [];
+        try {
+            const parsed = JSON.parse(localStorage.getItem(KEY) || '[]');
+            initial = Array.isArray(parsed) ? parsed.filter(Number.isInteger).slice(0, 100) : [];
+        } catch (e) {}
+
+        Alpine.store('wishlist', {
+            ids: initial,
+            has(id) { return this.ids.includes(id); },
+            toggle(id) {
+                this.ids = this.has(id) ? this.ids.filter((x) => x !== id) : [id, ...this.ids].slice(0, 100);
+                try { localStorage.setItem(KEY, JSON.stringify(this.ids)); } catch (e) {}
+                window.dispatchEvent(new CustomEvent('wishlist-changed', { detail: this.ids }));
+            },
+            get count() { return this.ids.length; },
+        });
+    });
+</script>
+{{ $scripts ?? '' }}
+@livewireScripts
 </body>
 </html>
