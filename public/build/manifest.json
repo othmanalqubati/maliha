@@ -1,0 +1,193 @@
+{
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-400-normal-EA1o-u_Q.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-400-normal-CyU-ddYS.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-500-normal-DPXcppbm.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-500-normal-C4MQITzh.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-600-normal-MJZ0liF5.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-400-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-400-normal-BnfWueTs.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-400-normal-KAuemXZb.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-500-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-500-normal-B_79k98k.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-500-normal-OtpNIXEE.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-600-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-600-normal-CFFPHiVs.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-cyrillic-ext-600-normal-ABNWglN6.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-cyrillic-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-400-normal-CFZh1unN.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-400-normal-Bo5KPYvw.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-500-normal-BletK1Hp.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-500-normal-Cd6jVIg7.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-600-normal-Dk5eISD_.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-600-normal-KrqB56Mw.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-400-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-400-normal-BeVLg08x.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-400-normal-BpLfq-63.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-500-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-500-normal-eJxPnL1P.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-500-normal-Ck_W4G78.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-600-normal.woff": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-600-normal-DT29Q8HW.woff",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-latin-ext-600-normal-DjDAeNQD.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-500-normal.woff": {
+    "file": "assets/noto-kufi-arabic-arabic-500-normal-BbXNLbEv.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-500-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-arabic-500-normal-DrsK1iQh.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-700-normal.woff": {
+    "file": "assets/noto-kufi-arabic-arabic-700-normal-SbQDc0eq.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-700-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-arabic-700-normal-CGKuvZQr.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-700-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-500-normal.woff": {
+    "file": "assets/noto-kufi-arabic-latin-500-normal-BKKDuk0u.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-500-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-latin-500-normal-B6DUqak9.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-700-normal.woff": {
+    "file": "assets/noto-kufi-arabic-latin-700-normal-CyuqOqA9.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-700-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-latin-700-normal-CeymQha4.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-500-normal.woff": {
+    "file": "assets/noto-kufi-arabic-latin-ext-500-normal-Ce_OO2DT.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-500-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-latin-ext-500-normal-cPoccYfL.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-700-normal.woff": {
+    "file": "assets/noto-kufi-arabic-latin-ext-700-normal-CIjQIZSZ.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-700-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-latin-ext-700-normal-Do6DQzkb.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-500-normal.woff": {
+    "file": "assets/noto-kufi-arabic-math-500-normal-x8Tbm5dK.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-500-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-math-500-normal-DTt2rHqD.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-700-normal.woff": {
+    "file": "assets/noto-kufi-arabic-math-700-normal-OvHCOp4h.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-700-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-math-700-normal-C3Yz6b2N.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-math-700-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-500-normal.woff": {
+    "file": "assets/noto-kufi-arabic-symbols-500-normal-tOazsZZk.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-500-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-symbols-500-normal-C-zAohbT.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-700-normal.woff": {
+    "file": "assets/noto-kufi-arabic-symbols-700-normal-B0HIZBCT.woff",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-700-normal.woff2": {
+    "file": "assets/noto-kufi-arabic-symbols-700-normal-B0RrZ4WM.woff2",
+    "src": "node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-symbols-700-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Bvj5g_FQ.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-l0sNRNKZ.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

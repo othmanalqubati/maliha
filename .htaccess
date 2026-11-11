@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────
+# يُستخدم فقط إذا رُفع المشروع كاملًا داخل public_html على Hostinger
+# ولم يكن بالإمكان توجيه جذر النطاق إلى مجلد public مباشرة.
+# يحوّل كل الطلبات إلى public/ ويمنع الوصول لملفات المشروع الحساسة.
+# الطريقة المفضلة موضحة في DEPLOYMENT.md.
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # منع الوصول المباشر لأي ملف أو مجلد يبدأ بنقطة (.env, .git ...)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # منع الوصول لمجلدات المشروع الداخلية
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|storage|tests|vendor|node_modules)(/|$) - [F,L]
+    RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|DEPLOYMENT\.md|README\.md)$ - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

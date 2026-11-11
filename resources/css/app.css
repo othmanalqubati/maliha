@@ -1,0 +1,111 @@
+/* الخطوط مستضافة محليًا (لا اعتماد على خدمات خارجية) ويُحمَّل فقط نطاق الحروف المطلوب */
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/noto-kufi-arabic/500.css';
+@import '@fontsource/noto-kufi-arabic/700.css';
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/* ألوان «مليحة» مستخرجة من الشعار: أخضر داكن + أبيض، مع درجات مساندة هادئة */
+@theme {
+    --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, 'Segoe UI', Tahoma, sans-serif;
+    --font-display: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef5f2;
+    --color-brand-100: #d6e7df;
+    --color-brand-200: #adcfbf;
+    --color-brand-300: #7fb09a;
+    --color-brand-400: #4c8a70;
+    --color-brand-500: #2a6b53;
+    --color-brand-600: #175843;
+    --color-brand-700: #0e4a3a;
+    --color-brand-800: #0a3529;
+    --color-brand-900: #06241c;
+
+    --color-ivory: #faf8f3;
+    --color-sand-100: #f4efe5;
+    --color-sand-200: #ede6d8;
+    --color-sand-300: #d9cfbb;
+    --color-sage: #dce7e1;
+    --color-champagne: #876a3e;
+    --color-ink: #1d2622;
+    --color-muted: #56635d;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-600);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* إطار القوس — العنصر المميز للهوية، مأخوذ من القوس المزدوج في الشعار */
+@utility arch {
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    overflow: hidden;
+}
+
+@utility container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--container-7xl);
+    padding-inline: 1rem;
+    @media (width >= 40rem) { padding-inline: 1.5rem; }
+    @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
+            disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900; }
+    .btn-outline { @apply border border-brand-700 text-brand-700 hover:bg-brand-50; }
+    .btn-ghost { @apply text-brand-700 hover:bg-brand-50; }
+    .btn-light { @apply bg-white text-brand-800 hover:bg-sand-100; }
+    .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+    .btn-sm { @apply px-4 py-2 text-xs; }
+
+    .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+    .field-input {
+        @apply block w-full rounded-xl border border-sand-300 bg-white px-4 py-2.5 text-sm text-ink
+            placeholder:text-muted/70 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none;
+    }
+    .field-error { @apply mt-1 text-xs text-red-700; }
+    .field-hint { @apply mt-1 text-xs text-muted; }
+
+    .card { @apply rounded-2xl border border-sand-200 bg-white; }
+    .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+    .eyebrow { @apply text-xs font-semibold tracking-wide text-champagne; }
+    .draft-note { @apply rounded-xl border border-dashed border-champagne/60 bg-sand-100 px-3 py-2 text-xs text-muted; }
+}
