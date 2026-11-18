@@ -17,6 +17,9 @@
     RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|vendor|node_modules)(/|$) - [F,L]
     RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|DEPLOYMENT\.md|README\.md)$ - [F,L]
 
+    # تطبيقات مستقلة داخل مجلدات فرعية (لها ملفاتها وقواعدها الخاصة) لا تُحوَّل إلى Laravel
+    RewriteRule ^codechat(/|$) - [L]
+
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
