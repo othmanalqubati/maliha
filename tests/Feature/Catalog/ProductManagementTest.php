@@ -173,4 +173,41 @@ class ProductManagementTest extends TestCase
             ->get(route('admin.products.edit', $product))
             ->assertForbidden();
     }
+
+    public function test_editing_product_shows_inline_status_and_warns_when_active_without_variants(): void
+    {
+        $admin = $this->staff(Role::Admin);
+        $product = $this->product(['status' => \App\Enums\ProductStatus::Draft], []);
+
+        Livewire::actingAs($admin)->test(Edit::class, ['product' => $product])
+            ->set('form.status', \App\Enums\ProductStatus::Active->value)
+            ->call('save')
+            ->assertHasNoErrors()
+            ->assertDispatched('product-saved')
+            ->assertSee('تم حفظ التعديلات.')
+            ->assertSee('لن يظهر للعملاء في المتجر حتى يُضاف متغير نشط واحد على الأقل');
+
+        $this->assertFalse($product->fresh()->isVisible());
+    }
+
+    public function test_pending_images_are_saved_on_product_saved_event_and_can_be_removed(): void
+    {
+        Storage::fake('public');
+        $admin = $this->staff(Role::Admin);
+        $product = $this->product();
+
+        $imgA = UploadedFile::fake()->image('a.jpg', 800, 800);
+        $imgB = UploadedFile::fake()->image('b.jpg', 800, 800);
+
+        Livewire::actingAs($admin)->test(Images::class, ['productId' => $product->id])
+            ->set('uploads', [$imgA, $imgB])
+            ->call('removePendingUpload', 0)
+            ->dispatch('product-saved')
+            ->assertHasNoErrors()
+            ->assertSee('تم رفع الصور وحفظها.');
+
+        $this->assertSame(1, $product->images()->count());
+        $image = $product->images()->firstOrFail();
+        Storage::disk('public')->assertExists([$image->path_large, $image->path_medium, $image->path_thumb]);
+    }
 }

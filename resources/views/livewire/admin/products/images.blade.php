@@ -4,22 +4,41 @@
         <p class="text-xs text-muted">الصورة الأولى هي الغلاف. اربطي الصور باللون لتتغير عند اختيار العميل للون. تُحوَّل الصور تلقائيًا إلى WebP بثلاثة مقاسات.</p>
     </div>
 
-    <form wire:submit="upload" class="mb-5 grid gap-3 rounded-xl border border-dashed border-sand-300 p-4 sm:grid-cols-[1fr_auto_auto] sm:items-end">
-        <div>
-            <label for="img-files" class="field-label">اختيار صور (JPG / PNG / WebP، حتى 5MB لكل صورة)</label>
-            <input id="img-files" type="file" wire:model="uploads" multiple accept="image/jpeg,image/png,image/webp" class="block w-full text-sm file:me-3 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-brand-700">
-            <div wire:loading wire:target="uploads" class="mt-1 text-xs text-muted">جارٍ تجهيز الملفات…</div>
-            @error('uploads') <p class="field-error">{{ $message }}</p> @enderror
-            @error('uploads.*') <p class="field-error">{{ $message }}</p> @enderror
+    <form wire:submit="upload" class="mb-5 space-y-3 rounded-xl border border-dashed border-sand-300 p-4">
+        <div class="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
+            <div>
+                <label for="img-files" class="field-label">اختيار صور (JPG / PNG / WebP، حتى 5MB وبأبعاد لا تقل عن 400×400 بكسل)</label>
+                <input id="img-files" wire:key="img-files-{{ $uploadIteration }}" type="file" wire:model="uploads" multiple accept="image/jpeg,image/png,image/webp" class="block w-full text-sm file:me-3 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-brand-700">
+                <div wire:loading wire:target="uploads" class="mt-1 text-xs text-muted">جارٍ تجهيز الملفات…</div>
+                @error('uploads') <p class="field-error">{{ $message }}</p> @enderror
+                @error('uploads.*') <p class="field-error">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="img-color" class="field-label">مرتبطة باللون</label>
+                <select id="img-color" wire:model="uploadColorId" class="field-input">
+                    <option value="">كل الألوان</option>
+                    @foreach ($colors as $c)<option value="{{ $c->id }}">{{ $c->tr('name', 'ar') }}</option>@endforeach
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" wire:loading.attr="disabled" wire:target="upload,uploads">رفع</button>
         </div>
-        <div>
-            <label for="img-color" class="field-label">مرتبطة باللون</label>
-            <select id="img-color" wire:model="uploadColorId" class="field-input">
-                <option value="">كل الألوان</option>
-                @foreach ($colors as $c)<option value="{{ $c->id }}">{{ $c->tr('name', 'ar') }}</option>@endforeach
-            </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-sm" wire:loading.attr="disabled" wire:target="upload,uploads">رفع</button>
+
+        @if (! empty($uploads))
+            <div class="rounded-lg border border-amber-200 bg-amber-50/70 p-3">
+                <p class="mb-2 text-xs font-medium text-amber-900">صور جاهزة للرفع ({{ count($uploads) }}) — اضغطي «رفع» أو «حفظ التعديلات» لتثبيتها:</p>
+                <div class="flex flex-wrap gap-2">
+                    @foreach ($uploads as $idx => $file)
+                        <div wire:key="pending-{{ $idx }}" class="relative flex items-center gap-2 rounded-lg border border-sand-200 bg-white p-1.5 pe-7 text-xs">
+                            @if ($file->isPreviewable())
+                                <img src="{{ $file->temporaryUrl() }}" alt="" class="size-10 rounded object-cover">
+                            @endif
+                            <span class="max-w-36 truncate" dir="ltr">{{ $file->getClientOriginalName() }}</span>
+                            <button type="button" wire:click="removePendingUpload({{ $idx }})" class="absolute top-1 end-1 rounded px-1 text-red-700 hover:bg-red-50" aria-label="إزالة">×</button>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </form>
 
     @if (session('image-status'))

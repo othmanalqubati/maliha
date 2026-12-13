@@ -10,6 +10,7 @@ use App\Models\ProductImage;
 use App\Services\Catalog\ProductImageService;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -28,6 +29,8 @@ class Images extends Component
 
     #[Locked]
     public ?int $editingId = null;
+
+    public int $uploadIteration = 0;
 
     public array $editForm = [];
 
@@ -57,7 +60,32 @@ class Images extends Component
         }
 
         $this->reset('uploads');
-        session()->flash('image-status', 'تم رفع الصور.');
+        $this->uploadIteration++;
+        session()->flash('image-status', 'تم رفع الصور وحفظها.');
+    }
+
+    #[On('product-saved')]
+    public function syncOnProductSave(ProductImageService $service): void
+    {
+        if (! empty($this->uploads)) {
+            $this->upload($service);
+        }
+    }
+
+    #[On('variants-updated')]
+    public function refreshColors(): void
+    {
+        // يعاد الرسم لتحديث قائمة ألوان المتغيرات المتاحة للربط
+    }
+
+    public function removePendingUpload(int $index): void
+    {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
+
+        if (isset($this->uploads[$index])) {
+            unset($this->uploads[$index]);
+            $this->uploads = array_values($this->uploads);
+        }
     }
 
     public function move(int $id, int $direction): void
@@ -84,6 +112,7 @@ class Images extends Component
 
     public function edit(int $id): void
     {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
         $image = ProductImage::where('product_id', $this->productId)->findOrFail($id);
         $this->editingId = $image->id;
         $this->editForm = [
@@ -106,6 +135,7 @@ class Images extends Component
         ]);
 
         $this->closeForm();
+        session()->flash('image-status', 'تم حفظ تعديلات الصورة.');
     }
 
     public function delete(int $id, ProductImageService $service): void
@@ -116,6 +146,7 @@ class Images extends Component
 
     public function closeForm(): void
     {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
         $this->editingId = null;
         $this->editForm = [];
     }

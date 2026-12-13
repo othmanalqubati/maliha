@@ -11,6 +11,7 @@ use App\Services\Catalog\ProductService;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 #[Layout('components.layouts.admin')]
@@ -88,16 +89,22 @@ class Edit extends Component
 
         $saved = $service->saveProduct($product, $data, auth()->user());
 
-        session()->flash('status', 'تم حفظ المنتج.');
-
         if (! $this->productId) {
+            session()->flash('status', 'تم حفظ المنتج.');
             $this->redirectRoute('admin.products.edit', $saved, navigate: true);
 
             return;
         }
 
+        session()->flash('edit-status', 'تم حفظ التعديلات.');
         $this->form['slug'] = $saved->slug;
         $this->dispatch('product-saved');
+    }
+
+    #[On('variants-updated')]
+    public function refreshProduct(): void
+    {
+        // يعاد الرسم لتحديث حالة توفر متغيرات نشطة ورابط المعاينة
     }
 
     public function render()

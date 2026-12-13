@@ -46,12 +46,14 @@ class Variants extends Component
 
     public function create(): void
     {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
         $this->resetForm();
         $this->showForm = true;
     }
 
     public function edit(int $id): void
     {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
         $v = ProductVariant::where('product_id', $this->productId)->findOrFail($id);
 
         $this->resetValidation();
@@ -99,11 +101,13 @@ class Variants extends Component
 
         $this->showForm = false;
         $this->resetForm();
+        $this->dispatch('variants-updated');
         session()->flash('variant-status', 'تم حفظ المتغير.');
     }
 
     public function closeForm(): void
     {
+        $this->authorize(Permissions::PRODUCTS_MANAGE);
         $this->showForm = false;
         $this->resetForm();
     }

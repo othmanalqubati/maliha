@@ -81,7 +81,10 @@ class Product extends Model
     {
         return $this->status === ProductStatus::Active
             && $this->published_at !== null
-            && $this->published_at->lte(now());
+            && $this->published_at->lte(now())
+            && ($this->relationLoaded('variants')
+                ? $this->variants->contains('is_active', true)
+                : $this->variants()->where('is_active', true)->exists());
     }
 
     /** المتغيرات القابلة للعرض في المتجر. */

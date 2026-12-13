@@ -111,7 +111,7 @@ class ProductService
             ]);
 
             if ($actor->can(Permissions::PRODUCTS_PRICING)) {
-                $variant->price_delta = $data['price_delta'] ?? 0;
+                $variant->price_delta = filled($data['price_delta'] ?? null) ? $data['price_delta'] : 0;
             } elseif ($isNew) {
                 $variant->price_delta = 0;
             }

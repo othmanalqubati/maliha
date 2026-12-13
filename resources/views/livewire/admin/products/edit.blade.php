@@ -8,8 +8,18 @@
         </x-slot:actions>
     </x-admin.page-header>
 
+    @if (session('edit-status'))
+        <div class="mb-5 flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800" role="status">
+            <x-icon name="check" class="size-5 shrink-0" /> {{ session('edit-status') }}
+        </div>
+    @endif
+
     @if ($product?->is_sample)
         <div class="draft-note mb-5">منتج توضيحي أُضيف لتجربة المتجر — استبدليه بمنتج حقيقي أو أرشفيه قبل الإطلاق.</div>
+    @endif
+
+    @if ($product && $product->status === \App\Enums\ProductStatus::Active && $product->variants->where('is_active', true)->isEmpty())
+        <div class="draft-note mb-5">المنتج مضبوط على «نشط»، لكنه لن يظهر للعملاء في المتجر حتى يُضاف متغير نشط واحد على الأقل من قسم «المتغيرات» أدناه.</div>
     @endif
 
     <form wire:submit="save" class="card space-y-6 p-5 sm:p-6">
@@ -84,7 +94,12 @@
 
         <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="form.is_featured" class="accent-brand-700"> منتج مختار (يظهر في «اخترنا لكِ» بالرئيسية)</label>
 
-        <div class="flex justify-end border-t border-sand-200 pt-5">
+        <div class="flex flex-wrap items-center justify-end gap-3 border-t border-sand-200 pt-5">
+            @if (session('edit-status'))
+                <span class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700" role="status">
+                    <x-icon name="check" class="size-4" /> {{ session('edit-status') }}
+                </span>
+            @endif
             <button type="submit" class="btn btn-primary" wire:loading.attr="disabled">{{ $product ? 'حفظ التعديلات' : 'إنشاء المنتج' }}</button>
         </div>
     </form>
